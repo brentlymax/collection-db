@@ -28,7 +28,10 @@ services:
             context: ../backend
             dockerfile: dockerfile.dev
         volumes:
-            - ../backend:/app
+            - ../backend/src:/app/src
+            - ../backend/prisma:/app/prisma
+            - ../backend/prisma.config.ts:/app/prisma.config.ts
+            - ../backend/tsconfig.json:/app/tsconfig.json
         restart: always
         depends_on:
             - db-dev

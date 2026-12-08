@@ -35,6 +35,7 @@ Database of my collections. Written as a MERN stack.
 - make -C docker dev-up
 - make -C docker dev-down
 - NOTE: make sure to forward ports 3001 (backend) and 5173 (frontend)
+- The backend container generates its Prisma client on startup. Restart it after changing `backend/prisma/schema.prisma`; rebuild it after changing backend dependencies.
 
 ## Run Production
 - make -C docker prod-up
