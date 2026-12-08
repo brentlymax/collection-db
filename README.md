@@ -15,6 +15,40 @@ Database of my collections. Written as a MERN stack.
 - nvm
 - npm
 
+## Clone from GitHub with SSH
+On the machine where you will run Git, generate a key if you do not already have one:
+
+```bash
+ssh-keygen -t ed25519 -C "your_github_email" -f ~/.ssh/github_your_key_identifier
+```
+
+Choose a passphrase when prompted. If that path already exists, use a different name rather than overwriting it. To reuse an existing key, substitute its path in the commands below.
+
+Display the public key and add it to your GitHub account under **Settings > SSH and GPG keys > New SSH key**:
+
+```bash
+cat ~/.ssh/github_your_key_identifier.pub
+```
+
+Keep the private key (`~/.ssh/github_your_key_identifier`) secret and out of the repository. Your GitHub account must have access to this repository.
+
+Optionally, start an SSH agent and add the private key to avoid entering its passphrase for each operation:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/github_your_key_identifier
+```
+
+Clone using the selected key, then configure it for future Git operations in this repository:
+
+```bash
+GIT_SSH_COMMAND='ssh -i ~/.ssh/github_your_key_identifier -o IdentitiesOnly=yes' git clone git@github.com:brentlymax/collection-db.git
+cd collection-db
+git config --local core.sshCommand 'ssh -i ~/.ssh/github_your_key_identifier -o IdentitiesOnly=yes'
+```
+
+The local configuration overrides an older repository-specific SSH command, if present; it does not change settings for other repositories.
+
 ## Development Container Purposes
 - Frontend container
     - Runs development react app (npm run dev)
